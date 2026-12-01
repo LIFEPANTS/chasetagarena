@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lifepants.github.io/chasetagarena/sitemap.xml

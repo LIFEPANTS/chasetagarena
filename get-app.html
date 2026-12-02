@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download App - Host & Play</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Fredoka', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at 50% 30%, #0f3460 0%, #1a1a2e 75%);
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        .card {
+            background: rgba(22, 33, 62, 0.9);
+            border: 2px solid rgba(233, 69, 96, 0.5);
+            border-radius: 24px;
+            padding: 32px 24px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #e94560, #f5c518);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+        p.sub {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 12px;
+            transition: transform 0.15s ease;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-play {
+            background: linear-gradient(135deg, #e94560, #f5c518);
+            color: #fff;
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.35);
+        }
+        .btn-ios {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+        }
+        .steps {
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.6;
+        }
+        .steps b { color: #f5c518; }
+    </style>
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var isRally = params.get('app') === 'rally';
+            var playUrl = isRally
+                ? 'https://play.google.com/store/apps/details?id=com.rallyraid.arena'
+                : 'https://play.google.com/store/apps/details?id=com.chasetag.arena';
+            // Set App Store URL here once live on iOS App Store:
+            var iosUrl = '';
+
+            window.__STORE_CONFIG__ = {
+                title: isRally ? 'Rally Raid Arena' : 'Chase Tag Arena',
+                playUrl: playUrl,
+                iosUrl: iosUrl
+            };
+
+            var ua = navigator.userAgent || '';
+            var isAndroid = /Android/i.test(ua);
+            var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+            if (isAndroid) {
+                window.location.replace(playUrl);
+            } else if (isIOS && iosUrl) {
+                window.location.replace(iosUrl);
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div class="card">
+        <h1 id="app-title">Chase Tag Arena</h1>
+        <p class="sub" data-i18n="t_142">Install the mobile app to host an arena on your Wi-Fi and watch live on your TV!</p>
+
+        <a id="play-link" href="https://play.google.com/store/apps/details?id=com.chasetag.arena" class="btn btn-play" data-i18n="t_143">
+            Get it on Google Play (Android)
+        </a>
+
+        <a id="ios-link" href="index.html" class="btn btn-ios" data-i18n="t_144">
+            App Store (iOS — Coming Soon)
+        </a>
+
+        <div class="steps">
+            <div data-i18n="t_146"><b>1.</b> Install &amp; open the app on your phone.</div>
+            <div data-i18n="t_147"><b>2.</b> Connect to the <b>same Wi-Fi</b> as your TV.</div>
+            <div data-i18n="t_148"><b>3.</b> Tap <b>Host &amp; Play</b> — your TV will detect it automatically!</div>
+        </div>
+    </div>
+    <script src="lang.js"></script>
+    <script>
+        var cfg = window.__STORE_CONFIG__;
+        if (cfg) {
+            document.getElementById('app-title').textContent = cfg.title;
+            document.getElementById('play-link').href = cfg.playUrl;
+            if (cfg.iosUrl) {
+                var iosBtn = document.getElementById('ios-link');
+                iosBtn.href = cfg.iosUrl;
+                var langDict = (typeof siteTranslations !== 'undefined' && typeof currentLang !== 'undefined' && siteTranslations[currentLang]) || (typeof siteTranslations !== 'undefined' && siteTranslations.en);
+                iosBtn.textContent = (langDict && langDict.t_145) || 'Download on the App Store (iOS)';
+                iosBtn.setAttribute('data-i18n', 't_145');
+                iosBtn.className = 'btn btn-play';
+            }
+        }
+    </script>
+</body>
+</html>
